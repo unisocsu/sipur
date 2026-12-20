@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>סיפור – ספר 1: גילוי</title>
-<meta name="description" content="ספר פנטזיה ומדע בדיוני בשנת 2230. נכתב על ידי בינה מלאכותית כחלק מעבודת מחקר.">
+<title>הד · 0.42 שניות</title>
+<meta name="description" content="הד, ספר 1: 0.42 שניות. ספר פנטזיה ומדע בדיוני בשנת 2230. נכתב על ידי בינה מלאכותית כחלק מעבודת מחקר.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
@@ -35,8 +35,7 @@ button:hover{background:var(--code);border-color:var(--accent)}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem}
 .hero{text-align:center;padding:3rem 1rem 2rem}
 .hero .kicker{letter-spacing:.25em;color:var(--accent);font-size:.8rem;font-weight:500}
-.hero h1{font-family:var(--serif);font-size:clamp(3rem,12vw,5.5rem);margin:.4rem 0 .2rem;line-height:1.05}
-.hero .sub{font-family:var(--serif);font-size:1.4rem;color:var(--muted);margin:0 0 1.6rem}
+.hero h1{font-family:var(--serif);font-size:clamp(2.6rem,10vw,4.8rem);margin:.5rem 0 1.4rem;line-height:1.1}
 .hero p.blurb{font-family:var(--serif);font-size:1.15rem;line-height:1.9;max-width:34rem;margin:0 auto 1.8rem}
 .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:.8rem 1.8rem;border-radius:999px;font-weight:700;transition:transform .2s,filter .2s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
@@ -70,7 +69,7 @@ footer{max-width:46rem;margin:0 auto;padding:1rem 1rem 3rem;text-align:center;fo
 <div id="bar"></div>
 <header>
   <button id="menuBtn" aria-label="תוכן עניינים">☰</button>
-  <a class="brand" href="#">סיפור</a>
+  <a class="brand" href="#">הד</a>
   <div class="tools">
     <button id="fMinus" aria-label="הקטן גופן">א-</button>
     <button id="fPlus" aria-label="הגדל גופן">א+</button>
@@ -159,12 +158,12 @@ function renderInto(el,md){
 }
 
 function showHome(){
-  cur=null;document.title='סיפור – ספר 1: גילוי';drawToc();
+  cur=null;document.title='הד · 0.42 שניות';drawToc();
   let last=null;try{last=JSON.parse(store.get('last')||'null')}catch(e){}
   const lc=last&&chapters.find(c=>c.id===last.id);
   const go=lc||chapters[0];
   $('#main').innerHTML=
-    '<section class="hero"><div class="kicker">ספר 1</div><h1>סיפור</h1><p class="sub">גילוי</p>'+
+    '<section class="hero"><div class="kicker">הד · ספר 1</div><h1>0.42 שניות</h1>'+
     '<p class="blurb">שנת 2230. צל שמפגר חצי שנייה אחרי הגוף, קובץ שנמחק בזמן אמת, ושלושה חברים שהכירו ברשת ומתחילים לשאול שאלות שאסור לשאול.</p>'+
     (go?'<a class="btn" id="go" href="#'+go.id+'">'+(lc?'המשך לקרוא':'התחל לקרוא')+'</a>':'')+
     '<p class="note">נכתב על ידי בינה מלאכותית · עבודה בהתקדמות</p></section>'+
@@ -185,7 +184,7 @@ async function showChapter(id){
     const nav=document.createElement('div');nav.className='pager';
     nav.innerHTML=(p?'<a href="#'+p.id+'">→ הפרק הקודם</a>':'<a href="#">→ לדף הבית</a>')+(n?'<a href="#'+n.id+'">הפרק הבא ←</a>':'<a href="#">← לדף הבית</a>');
     $('#main').replaceChildren(art,nav);
-    document.title=c.title+' – סיפור';drawToc();drawList();
+    document.title=c.title+' · הד';drawToc();drawList();
     const h=document.documentElement.scrollHeight-innerHeight;
     window.scrollTo(0,resume?resume*Math.max(h,0):0);resume=null;updateBar();
   }catch(e){

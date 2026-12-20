@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סיפור – ספר 1: גילוי</title>
+<meta name="description" content="ספר פנטזיה ומדע בדיוני בשנת 2230. נכתב על ידי בינה מלאכותית כחלק מעבודת מחקר.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" defer></script>
+<style>
+:root{--bg:#f4efe4;--paper:#fffdf8;--ink:#2a2622;--muted:#7b7166;--accent:#9c4a1a;--line:#e6dcc9;--code:#f0e8d8;--fs:20px;--ui:'Heebo',system-ui,sans-serif;--serif:'Frank Ruhl Libre','David Libre',Georgia,serif}
+[data-theme=dark]{--bg:#12100e;--paper:#1a1613;--ink:#e8e0d2;--muted:#9a8f80;--accent:#e2985c;--line:#2d2721;--code:#25201a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:var(--accent)}
+#bar{position:fixed;top:0;right:0;height:3px;width:0;background:var(--accent);z-index:30}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.5rem;padding:.55rem 1rem;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .brand{font-family:var(--serif);font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none;margin-inline-end:auto}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;min-width:2.3rem;height:2.3rem;padding:0 .6rem;cursor:pointer;transition:background .2s,border-color .2s}
+button:hover{background:var(--code);border-color:var(--accent)}
+.tools{display:flex;gap:.35rem}
+#drawer{position:fixed;top:0;bottom:0;right:0;width:min(330px,86vw);background:var(--paper);border-inline-start:1px solid var(--line);z-index:40;transform:translateX(100%);transition:transform .3s;overflow-y:auto;padding:1.2rem 1.4rem}
+#drawer.open{transform:none;box-shadow:-10px 0 40px rgba(0,0,0,.25)}
+#drawer h2{font-family:var(--serif);margin:.2rem 0 1rem;font-size:1.3rem}
+#toc{list-style:none;margin:0;padding:0}
+#toc a{display:block;padding:.6rem .7rem;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.4}
+#toc a:hover{background:var(--code)}
+#toc a[aria-current]{background:var(--code);color:var(--accent);font-weight:700}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:35}
+#scrim.open{opacity:1;pointer-events:auto}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+.hero{text-align:center;padding:3rem 1rem 2rem}
+.hero .kicker{letter-spacing:.25em;color:var(--accent);font-size:.8rem;font-weight:500}
+.hero h1{font-family:var(--serif);font-size:clamp(3rem,12vw,5.5rem);margin:.4rem 0 .2rem;line-height:1.05}
+.hero .sub{font-family:var(--serif);font-size:1.4rem;color:var(--muted);margin:0 0 1.6rem}
+.hero p.blurb{font-family:var(--serif);font-size:1.15rem;line-height:1.9;max-width:34rem;margin:0 auto 1.8rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:.8rem 1.8rem;border-radius:999px;font-weight:700;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.note{margin-top:1.6rem;font-size:.85rem;color:var(--muted)}
+.list{margin:2.5rem 0 0;display:grid;gap:.6rem}
+.list a{display:flex;align-items:center;gap:.9rem;padding:.9rem 1.1rem;background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s}
+.list a:hover{transform:translateX(-4px);border-color:var(--accent)}
+.list .n{flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--code);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.article{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(1.4rem,5vw,3.2rem);font-family:var(--serif);font-size:var(--fs);line-height:1.95;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.article h1{font-size:1.7em;line-height:1.3;margin:0 0 1.4rem;text-align:center;font-weight:700}
+.article h1::after{content:"";display:block;width:3.5rem;height:2px;background:var(--accent);margin:1rem auto 0}
+.article h2,.article h3{font-weight:700;margin:2rem 0 .8rem}
+.article p{margin:0 0 .9em;text-align:start}
+.article p+p{text-indent:1.4em}
+.article hr{border:0;text-align:center;margin:2rem 0}
+.article hr::after{content:"✦";color:var(--accent)}
+.article blockquote{margin:1.2rem 0;padding:.2rem 1.1rem;border-inline-start:3px solid var(--accent);color:var(--muted)}
+.article code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78em;background:var(--code);padding:.1em .4em;border-radius:5px;unicode-bidi:plaintext}
+.article p.log{text-indent:0;background:var(--code);border-radius:10px;padding:.55rem .9rem;margin:.55rem 0;line-height:1.6;unicode-bidi:plaintext;border-inline-start:3px solid var(--accent)}
+.article p.log code{background:none;padding:0;font-size:.74em;white-space:pre-wrap;word-break:break-word}
+.article pre{background:var(--code);padding:1rem;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left}
+.pager{display:flex;justify-content:space-between;gap:.8rem;margin-top:1.6rem}
+.pager a{flex:1;text-align:center;padding:.9rem;background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500;transition:border-color .2s}
+.pager a:hover{border-color:var(--accent)}
+.state{text-align:center;color:var(--muted);padding:3rem 1rem}
+footer{max-width:46rem;margin:0 auto;padding:1rem 1rem 3rem;text-align:center;font-size:.8rem;color:var(--muted);line-height:1.7}
+@media(max-width:600px){.article p+p{text-indent:1em}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header>
+  <button id="menuBtn" aria-label="תוכן עניינים">☰</button>
+  <a class="brand" href="#">סיפור</a>
+  <div class="tools">
+    <button id="fMinus" aria-label="הקטן גופן">א-</button>
+    <button id="fPlus" aria-label="הגדל גופן">א+</button>
+    <button id="themeBtn" aria-label="מצב כהה או בהיר">◐</button>
+  </div>
+</header>
+<nav id="drawer" aria-label="תוכן עניינים"><h2>פרקים</h2><ol id="toc"></ol></nav>
+<div id="scrim"></div>
+<main id="main"><p class="state">טוען…</p></main>
+<footer>
+  יצירה לא רשמית וללא מטרות רווח, שנכתבה על ידי בינה מלאכותית כחלק מעבודת מחקר של unisocsu.<br>
+  הטקסט נטען ישירות מהריפו ב-GitHub ·
+  <a href="https://github.com/unisocsu/sipur">הריפו</a> ·
+  <a href="https://github.com/unisocsu/sipur/blob/main/NOTICE.md">הודעה</a> ·
+  <a href="https://github.com/unisocsu/sipur/blob/main/LICENSE">רישיון</a>
+</footer>
+<script>
+const CFG={owner:'unisocsu',repo:'sipur',ref:'main',dir:'book/chapters'};
+const API='https://api.github.com/repos/'+CFG.owner+'/'+CFG.repo+'/contents/';
+const RAW='https://raw.githubusercontent.com/'+CFG.owner+'/'+CFG.repo+'/'+CFG.ref+'/';
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const cache={
+  get(k,ttl){const r=store.get('c:'+k);if(!r)return null;try{const o=JSON.parse(r);if(Date.now()-o.t<ttl)return o.v}catch(e){}return null},
+  set(k,v){store.set('c:'+k,JSON.stringify({t:Date.now(),v}))}
+};
+let chapters=[],cur=null,resume=null,tick=false;
+
+async function gh(path,raw){
+  try{
+    const r=await fetch(API+path+'?ref='+CFG.ref,{headers:{Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'}});
+    if(!r.ok)throw new Error(r.status);
+    return raw?r.text():r.json();
+  }catch(e){
+    if(raw){const r=await fetch(RAW+path);if(r.ok)return r.text()}
+    throw e;
+  }
+}
+const labelFromId=id=>{const m=id.match(/\d+/);return m?'פרק '+parseInt(m[0],10):id};
+async function loadList(){
+  let l=cache.get('list',10*60*1000);
+  if(!l){
+    try{
+      const j=await gh(CFG.dir,false);
+      l=j.filter(f=>f.type==='file'&&/\.md$/i.test(f.name)).map(f=>f.path).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+      cache.set('list',l);
+    }catch(e){
+      const s=store.get('c:list');
+      if(s)l=JSON.parse(s).v;else throw e;
+    }
+  }
+  return l.map(p=>{const id=p.split('/').pop().replace(/\.md$/i,'');return{id,path:p,title:store.get('t:'+id)||labelFromId(id)}});
+}
+function setTitle(c,t){const m=t.match(/^#\s+(.+)$/m);if(m){c.title=m[1].trim();store.set('t:'+c.id,c.title)}}
+async function getMd(c){
+  const hit=cache.get('md:'+c.id,15*60*1000);
+  if(hit){setTitle(c,hit);return hit}
+  const t=await gh(c.path,true);
+  cache.set('md:'+c.id,t);setTitle(c,t);return t;
+}
+async function prefetch(){
+  for(const c of chapters){
+    if(store.get('t:'+c.id))continue;
+    try{await getMd(c);drawToc();drawList()}catch(e){break}
+  }
+}
+
+function drawToc(){
+  $('#toc').innerHTML=chapters.map(c=>'<li><a href="#'+c.id+'"'+(c.id===cur?' aria-current="true"':'')+'>'+esc(c.title)+'</a></li>').join('');
+}
+function drawList(){
+  const el=$('#homeList');if(!el)return;
+  el.innerHTML=chapters.map((c,i)=>'<a href="#'+c.id+'"><span class="n">'+(i+1)+'</span><span>'+esc(c.title)+'</span></a>').join('');
+}
+function renderInto(el,md){
+  if(window.marked&&window.DOMPurify){
+    el.innerHTML=DOMPurify.sanitize(marked.parse(md));
+    el.querySelectorAll('p').forEach(p=>{
+      const c=p.firstElementChild;
+      if(c&&c.tagName==='CODE'&&p.children.length===1&&p.textContent.trim()===c.textContent.trim())p.classList.add('log');
+    });
+  }else{
+    const pre=document.createElement('pre');pre.style.whiteSpace='pre-wrap';pre.style.direction='rtl';pre.style.textAlign='start';pre.textContent=md;el.appendChild(pre);
+  }
+}
+
+function showHome(){
+  cur=null;document.title='סיפור – ספר 1: גילוי';drawToc();
+  let last=null;try{last=JSON.parse(store.get('last')||'null')}catch(e){}
+  const lc=last&&chapters.find(c=>c.id===last.id);
+  const go=lc||chapters[0];
+  $('#main').innerHTML=
+    '<section class="hero"><div class="kicker">ספר 1</div><h1>סיפור</h1><p class="sub">גילוי</p>'+
+    '<p class="blurb">שנת 2230. צל שמפגר חצי שנייה אחרי הגוף, קובץ שנמחק בזמן אמת, ושלושה חברים שהכירו ברשת ומתחילים לשאול שאלות שאסור לשאול.</p>'+
+    (go?'<a class="btn" id="go" href="#'+go.id+'">'+(lc?'המשך לקרוא':'התחל לקרוא')+'</a>':'')+
+    '<p class="note">נכתב על ידי בינה מלאכותית · עבודה בהתקדמות</p></section>'+
+    '<div class="list" id="homeList"></div>';
+  drawList();
+  const b=$('#go');if(b&&lc)b.addEventListener('click',()=>{resume=last.ratio||0});
+  window.scrollTo(0,0);updateBar();
+}
+async function showChapter(id){
+  const c=chapters.find(x=>x.id===id);
+  if(!c){location.hash='';return}
+  cur=id;drawToc();
+  $('#main').innerHTML='<p class="state">טוען פרק…</p>';
+  try{
+    const md=await getMd(c);if(cur!==id)return;
+    const art=document.createElement('article');art.className='article';renderInto(art,md);
+    const i=chapters.indexOf(c),p=chapters[i-1],n=chapters[i+1];
+    const nav=document.createElement('div');nav.className='pager';
+    nav.innerHTML=(p?'<a href="#'+p.id+'">→ הפרק הקודם</a>':'<a href="#">→ לדף הבית</a>')+(n?'<a href="#'+n.id+'">הפרק הבא ←</a>':'<a href="#">← לדף הבית</a>');
+    $('#main').replaceChildren(art,nav);
+    document.title=c.title+' – סיפור';drawToc();drawList();
+    const h=document.documentElement.scrollHeight-innerHeight;
+    window.scrollTo(0,resume?resume*Math.max(h,0):0);resume=null;updateBar();
+  }catch(e){
+    $('#main').innerHTML='<p class="state">לא הצלחתי לטעון את הפרק. ייתכן שהגעת למגבלת הקריאות של GitHub, ומומלץ לנסות שוב בעוד כמה דקות.<br><br><a href="" onclick="location.reload();return false">נסה שוב</a> · <a href="https://github.com/'+CFG.owner+'/'+CFG.repo+'/blob/'+CFG.ref+'/'+c.path+'">פתח ב-GitHub</a></p>';
+  }
+}
+function route(){
+  closeDrawer();
+  const id=decodeURIComponent(location.hash.slice(1));
+  id?showChapter(id):showHome();
+}
+
+function ratio(){const h=document.documentElement.scrollHeight-innerHeight;return h>0?Math.min(scrollY/h,1):0}
+function updateBar(){
+  const r=cur?ratio():0;$('#bar').style.width=(r*100)+'%';
+  if(cur&&r>0.005)store.set('last',JSON.stringify({id:cur,ratio:r}));
+}
+function openDrawer(){$('#drawer').classList.add('open');$('#scrim').classList.add('open')}
+function closeDrawer(){$('#drawer').classList.remove('open');$('#scrim').classList.remove('open')}
+function applyTheme(t){
+  t=t||store.get('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.dataset.theme=t;
+}
+function applyFs(d){
+  let fs=parseInt(store.get('fs')||'20',10);
+  if(d){fs=Math.max(15,Math.min(30,fs+d));store.set('fs',fs)}
+  document.documentElement.style.setProperty('--fs',fs+'px');
+}
+
+async function init(){
+  applyTheme();applyFs();
+  $('#menuBtn').onclick=()=>$('#drawer').classList.contains('open')?closeDrawer():openDrawer();
+  $('#scrim').onclick=closeDrawer;
+  $('#fMinus').onclick=()=>applyFs(-1);
+  $('#fPlus').onclick=()=>applyFs(1);
+  $('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';store.set('theme',t);applyTheme(t)};
+  addEventListener('hashchange',route);
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{updateBar();tick=false})}},{passive:true});
+  addEventListener('keydown',e=>{
+    if(e.key==='Escape')return closeDrawer();
+    if(!cur||e.target.closest('input,textarea'))return;
+    const i=chapters.findIndex(c=>c.id===cur);
+    if(e.key==='ArrowLeft'&&chapters[i+1])location.hash=chapters[i+1].id;
+    if(e.key==='ArrowRight'&&chapters[i-1])location.hash=chapters[i-1].id;
+  });
+  try{chapters=await loadList()}catch(e){
+    $('#main').innerHTML='<p class="state">לא הצלחתי לטעון את רשימת הפרקים מ-GitHub. ייתכן שהגעת למגבלת הקריאות, ומומלץ לנסות שוב בעוד כמה דקות.<br><br><a href="" onclick="location.reload();return false">נסה שוב</a> · <a href="https://github.com/'+CFG.owner+'/'+CFG.repo+'">לריפו</a></p>';
+    return;
+  }
+  drawToc();route();prefetch();
+}
+window.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>

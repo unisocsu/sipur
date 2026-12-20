@@ -4,6 +4,11 @@
 
 שלושה חברים צעירים וגאוני מחשבים שהכירו ברשת מגלים שמישהו מוחק נתונים בזמן אמת, ומתחילים לעקוב אחרי הצל המפגר של אנשים שהם לא אמורים לראות.
 
+## על הפרויקט
+
+- **הספר נכתב על ידי בינה מלאכותית (AI).** התכנון, הכתיבה והעריכה נעשים בעזרת מודלי שפה.
+- הפרויקט הוא **חלק מעבודת מחקר של unisocsu** בנושא כתיבת ספרים ארוכים בעזרת בינה מלאכותית.
+
 ## מצב הפרויקט
 
 ספר 1: **גילוי**. כרגע כתובים 6 פרקים מתוך 20 מתוכננים. הכתיבה נמשכת.
@@ -34,6 +39,13 @@ world/
 └── overview.md    ← סיכום העולם והרעיונות (ספוילרים)
 ```
 
+## יצירת קשר
+
+שם המשתמש שלי בפורומים הוא **kernel**:
+
+- [מתמחים טופ](https://mitmachim.top/user/kernel)
+- בינה תום (קישור יתווסף)
+
 ## זכויות ורישיון
 
 - הספר הוא **יצירה לא רשמית ללא מטרות רווח**, ואינו מיוצג על ידי בעלי הזכויות בעולם "הארי פוטר". אלמנטים של צד שלישי משמשים באישור ובהיקף שלו.
@@ -42,4 +54,4 @@ world/
 
 ---
 
-*This is an unofficial, non-profit fan work. It is not affiliated with or endorsed by the rights holders of the "Harry Potter" franchise.*
+*This is an unofficial, non-profit fan work, written by AI as part of a research project by unisocsu. It is not affiliated with or endorsed by the rights holders of the "Harry Potter" franchise.*

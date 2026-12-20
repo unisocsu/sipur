@@ -44,7 +44,7 @@ world/
 שם המשתמש שלי בפורומים הוא **kernel**:
 
 - [מתמחים טופ](https://mitmachim.top/user/kernel)
-- בינה תום (קישור יתווסף)
+- [בינה טופ](https://bina.top/user/kernel)
 
 ## זכויות ורישיון
 

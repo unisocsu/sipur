@@ -58,6 +58,9 @@ main{max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem}
 .article code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78em;background:var(--code);padding:.1em .4em;border-radius:5px;unicode-bidi:plaintext}
 .article p.log{text-indent:0;background:var(--code);border-radius:10px;padding:.55rem .9rem;margin:.55rem 0;line-height:1.6;unicode-bidi:plaintext;border-inline-start:3px solid var(--accent)}
 .article p.log code{background:none;padding:0;font-size:.74em;white-space:pre-wrap;word-break:break-word}
+.article figure.chap-img{margin:1.8rem 0;text-indent:0}
+.article figure.chap-img img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 6px 22px rgba(0,0,0,.18)}
+.article figure.chap-img figcaption{margin-top:.55rem;text-align:center;font-family:var(--ui);font-size:.82rem;color:var(--muted);text-indent:0}
 .article pre{background:var(--code);padding:1rem;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left}
 .pager{display:flex;justify-content:space-between;gap:.8rem;margin-top:1.6rem}
 .pager a{flex:1;text-align:center;padding:.9rem;background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500;transition:border-color .2s}
@@ -147,13 +150,31 @@ function drawList(){
   const el=$('#homeList');if(!el)return;
   el.innerHTML=chapters.map((c,i)=>'<a href="#'+c.id+'"><span class="n">'+(i+1)+'</span><span>'+esc(c.title)+'</span></a>').join('');
 }
-function renderInto(el,md){
+const CHAP_IMGS={
+  'chapter-01':{src:'images/chapter-01.jpg',alt:'אדר בחדר שלו ב־01:47 בלילה ליד שלושת כרטיסי המסך',caption:'01:47 — הטיוטה שנכתבה מעצמה',after:'0.42'},
+  'chapter-17':{src:'images/chapter-17.jpg',alt:'חדר הליבה העגול של ג׳וליאן מאלפוי וקלרה ויינס',caption:'חדר הליבה — LOCK_SEQ מעל ארבעת האתרים',after:'91.4%'},
+  'chapter-18':{src:'images/chapter-18.jpg',alt:'אדר מחזיק את אודיה בזמן שההד של הארי פוטר מופיע מאחוריהם',caption:'הקרבה והד — הסיכה בת מאתיים השנה נפתחת',after:'צלקת קטנה ודהויה'},
+  'chapter-20':{src:'images/chapter-20.jpg',alt:'אדר מזיז את הספל הריק בלי לגעת בו ליד קופסת המתכת של אודיה',caption:'01:47 — 0.42 שניות מאחור',after:'החליק שני סנטימטרים'}
+};
+function insertChapImg(el,id){
+  const im=CHAP_IMGS[id];if(!im)return;
+  const fig=document.createElement('figure');fig.className='chap-img';
+  const img=document.createElement('img');img.src=im.src;img.alt=im.alt;img.loading='lazy';
+  const cap=document.createElement('figcaption');cap.textContent=im.caption;
+  fig.append(img,cap);
+  const paras=[...el.querySelectorAll('p')];
+  const hit=paras.find(p=>p.textContent.includes(im.after));
+  if(hit)hit.after(fig);
+  else{const h1=el.querySelector('h1');h1?h1.after(fig):el.prepend(fig)}
+}
+function renderInto(el,md,id){
   if(window.marked&&window.DOMPurify){
     el.innerHTML=DOMPurify.sanitize(marked.parse(md));
     el.querySelectorAll('p').forEach(p=>{
       const c=p.firstElementChild;
       if(c&&c.tagName==='CODE'&&p.children.length===1&&p.textContent.trim()===c.textContent.trim())p.classList.add('log');
     });
+    if(id)insertChapImg(el,id);
   }else{
     const pre=document.createElement('pre');pre.style.whiteSpace='pre-wrap';pre.style.direction='rtl';pre.style.textAlign='start';pre.textContent=md;el.appendChild(pre);
   }
@@ -181,7 +202,7 @@ async function showChapter(id){
   $('#main').innerHTML='<p class="state">טוען פרק…</p>';
   try{
     const md=await getMd(c);if(cur!==id)return;
-    const art=document.createElement('article');art.className='article';renderInto(art,md);
+    const art=document.createElement('article');art.className='article';renderInto(art,md,id);
     const i=chapters.indexOf(c),p=chapters[i-1],n=chapters[i+1];
     const nav=document.createElement('div');nav.className='pager';
     nav.innerHTML=(p?'<a href="#'+p.id+'">→ הפרק הקודם</a>':'<a href="#">→ לדף הבית</a>')+(n?'<a href="#'+n.id+'">הפרק הבא ←</a>':'<a href="#">← לדף הבית</a>');
